@@ -33,7 +33,9 @@ No external imagery is used. The central scene is generated from ray integration
 
 ## Desktop application
 
-`desktop/` builds an offline Tauri 2 application from the same observatory interface and renderer. macOS Universal DMG and Windows x64 NSIS workflows, an original dark/platinum optical icon, and a signed in-app update controller are included. See [desktop release status and setup](docs/DESKTOP_RELEASE.md). Native installers and end-to-end updates still require execution and verification on macOS/Windows; a successful frontend build is not an installer.
+[Download macOS / Windows Desktop Preview](https://github.com/boyuhappy2018-eng/interstellar-observatory/releases/tag/desktop-v0.1.0-preview.1). Native builds and launch checks passed on both platforms. This preview has no production update channel; platform trust and production validation limitations are documented in the release notes.
+
+`desktop/` builds an offline Tauri 2 application from the same observatory interface and renderer. macOS Universal DMG and Windows x64 NSIS workflows, an original dark/platinum optical icon, and a signed in-app update controller are included. See [desktop release status and setup](docs/DESKTOP_RELEASE.md). Native installers are built on macOS/Windows runners with launch checks. Production distribution still requires platform signing, notarization, device-level visual validation and a real signed version-to-version update; see the release document for the current verification status.
 
 ## White-hole extension
 
