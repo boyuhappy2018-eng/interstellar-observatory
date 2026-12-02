@@ -1,15 +1,10 @@
-name: Release INTERSTELLAR Observatory (macOS DMG & Windows EXE)
+name: Release INTERSTELLAR Observatory
 
 on:
   push:
     tags:
-      - 'v*'
+      - "v*"
   workflow_dispatch:
-    inputs:
-      tag:
-        description: 'Release tag (e.g. v1.0.0)'
-        required: true
-        default: 'v1.0.0'
 
 permissions:
   contents: write
@@ -21,47 +16,33 @@ jobs:
       matrix:
         include:
           - platform: macos-latest
-            args: '--target universal-apple-darwin --bundles app,dmg'
+            args: --target universal-apple-darwin --bundles app,dmg
           - platform: windows-latest
-            args: '--target x86_64-pc-windows-msvc --bundles nsis'
+            args: --target x86_64-pc-windows-msvc --bundles nsis
     runs-on: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-
+          node-version: "22"
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || 'x86_64-pc-windows-msvc' }}
-
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: desktop/src-tauri -> target
-
-      - name: Install desktop dependencies & build frontend
-        run: |
-          npm --prefix desktop install
-          npm --prefix desktop run build
-
-      - name: Build & Publish Official Release (macOS DMG & Windows EXE)
-        uses: tauri-apps/tauri-action@v0
+      - run: npm --prefix desktop install
+      - run: npm --prefix desktop run build
+      - name: Build and Publish Release
+        uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          APPLE_SIGNING_IDENTITY: '-'
+          APPLE_SIGNING_IDENTITY: "-"
         with:
           projectPath: desktop
           args: ${{ matrix.args }}
-          tagName: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
-          releaseName: 'INTERSTELLAR Observatory ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}'
-          releaseBody: |
-            ## INTERSTELLAR — Relativistic Observatory v1.0.0
-
-            Official stable release featuring **8 real-time WebGL2 relativistic & high-energy astrophysical objects**, full **English / 中文 / 日本語** localization, live KaTeX equations, peer-reviewed Field Guides, and a minimalist obsidian-platinum desktop icon.
-
-            ### Downloads
-            - **macOS (Apple Silicon & Intel Universal)**: Download the `.dmg` installer below, open it, and drag **INTERSTELLAR Observatory** to Applications. *(On first launch, right-click → Open if macOS Gatekeeper prompts for an unsigned build.)*
-            - **Windows (x64)**: Download the `-setup.exe` installer below and run it.
+          tagName: v1.0.0
+          releaseName: "INTERSTELLAR Observatory v1.0.0"
+          releaseBody: "Official v1.0.0 release. Download the universal macOS .dmg or Windows x64 -setup.exe below."
           releaseDraft: false
           prerelease: false
