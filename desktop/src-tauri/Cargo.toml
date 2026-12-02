@@ -1,6 +1,6 @@
 [package]
 name = "interstellar-observatory"
-version = "0.1.0"
+version = "1.0.0"
 description = "A relativistic observatory"
 authors = ["Boyu"]
 edition = "2021"
